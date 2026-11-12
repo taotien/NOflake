@@ -31,6 +31,7 @@ in {
             gamemode
             graalvmPackages.graalvm-ce
             heroic
+            iw
             mangohud
             osu-lazer-bin
             prismlauncher
@@ -83,12 +84,29 @@ in {
         # wrong-class one per process).
         package = pkgs.steam.override {
             extraEnv.LD_PRELOAD = "${pkgs.pkgsi686Linux.extest}/lib/libextest.so:${pkgs.extest}/lib/libextest.so";
+            # The client now runs in pressure-vessel, which only imports GBM
+            # backends it can find on the host; NixOS keeps dri_gbm.so apart from
+            # libgbm, so without this PipeWire capture can't make a GBM device
+            # and falls back to SHM frames, which arrive garbled.
+            extraEnv.GBM_BACKENDS_PATH = "/run/opengl-driver/lib/gbm";
+            # Remote Play desktop capture on Wayland goes through the screencast
+            # portal; without this Steam falls back to XWayland capture and
+            # streams garbage frames.
+            extraArgs = "-pipewire";
         };
-        # remotePlay.openFirewall = true;
+        remotePlay.openFirewall = true;
         gamescopeSession.enable = true;
     };
     programs.gamemode.enable = true;
     programs.gamescope.enable = true;
+
+    # The Steam Frame's USB dongle (rtw89_8852cu) follows the global regdomain,
+    # which stays at world (00) with 6 GHz disabled since nothing sets a country
+    # (the onboard MediaTek card is self-managed and doesn't feed it), which
+    # leaves the dongle unable to use 6 GHz.
+    boot.extraModprobeConfig = ''
+        options cfg80211 ieee80211_regdom=US
+    '';
 
     security.pam.loginLimits = [
         {

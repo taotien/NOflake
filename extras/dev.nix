@@ -23,8 +23,14 @@ in {
     # pool. Add another {from=...; to=...;} entry here for any other domain ID
     # this laptop ends up testing against.
     networking.firewall.allowedUDPPortRanges = [
-      { from = 7900; to = 7999; }
-      { from = 17900; to = 17999; }
+        {
+            from = 7900;
+            to = 7999;
+        }
+        {
+            from = 17900;
+            to = 17999;
+        }
     ];
 
     services.dockerRegistry = {
@@ -60,6 +66,7 @@ in {
             # keep-sorted end
         ])
         ++ (with pkgs; [
+            yaml-language-server
             nmap
             eternal-terminal
             foxglove-studio

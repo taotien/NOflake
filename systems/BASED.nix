@@ -164,14 +164,12 @@
     };
 
     networking.networkmanager.enable = true;
-    networking.networkmanager.wifi.backend = "iwd";
+    # iwd 3.12's scan requests get EINVAL from rtw89_8852cu (the Steam Frame
+    # dongle), so it never finds the headset; `iw scan` on the same card works.
+    # wpa_supplicant is also what SteamOS pairs the Frame through.
+    networking.networkmanager.wifi.backend = "wpa_supplicant";
     services.tailscale.enable = true;
     services.resolved.enable = true;
-    networking.wireless.iwd = {
-        enable = true;
-        settings.IPv6.Enabled = true;
-        settings.Settings.AutoConnect = true;
-    };
     services.smartd = {
         enable = true;
         notifications.systembus-notify.enable = true;

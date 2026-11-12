@@ -346,6 +346,7 @@
                 "sql"
                 "toml"
                 "typst"
+                "yaml"
                 # keep-sorted end
             ];
         };

@@ -89,7 +89,7 @@ in {
         "amdgpu"
     ];
 
-    # boot.kernelPackages = punstable.linuxPackages_7_2;
+    boot.kernelPackages = pkgs.linuxPackages_7_3;
     boot.kernelParams = [
         "amdgpu.gpu_recovery=1"
         "amdgpu.abmlevel=1"
