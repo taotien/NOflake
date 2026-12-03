@@ -9,6 +9,8 @@
         config.allowUnfree = true;
     };
 in {
+    programs.npm.enable = true;
+    
     networking.firewall.allowedUDPPorts = [14550];
     # CycloneDDS/RTPS discovery+data for ROS_DOMAIN_ID=2 (voxel's shared default --
     # see ~/voxel/devenv.nix). Port = 7400 + 250*domainId + {0,1,10,11} + 2*participantIdx;
@@ -61,10 +63,12 @@ in {
             # keep-sorted start sticky_comments=no
             claude-code
             devenv
-            pi-coding-agent
             rerun
             # keep-sorted end
         ])
+        ++ [
+            inputs.pi.packages.${pkgs.system}.default
+        ]
         ++ (with pkgs; [
             yaml-language-server
             nmap

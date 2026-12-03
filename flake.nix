@@ -35,6 +35,10 @@
         };
         lsfg-vk-flake.url = "github:pabloaul/lsfg-vk-flake/main";
         lsfg-vk-flake.inputs.nixpkgs.follows = "nixpkgs";
+        pi = {
+            url = "github:earendil-works/pi";
+            inputs.nixpkgs.follows = "nixpkgs-unstable";
+        };
     };
 
     nixConfig = {
