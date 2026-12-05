@@ -78,7 +78,7 @@
                     disko.nixosModules.disko
                     nixos-hardware.nixosModules.common-cpu-amd
                     nixos-hardware.nixosModules.common-cpu-amd-pstate
-                    nixos-hardware.nixosModules.common-cpu-amd-zenpower
+                    # nixos-hardware.nixosModules.common-cpu-amd-zenpower
                     nixos-hardware.nixosModules.common-gpu-nvidia-nonprime
                     agenix.nixosModules.default
                     home-manager.nixosModules.home-manager

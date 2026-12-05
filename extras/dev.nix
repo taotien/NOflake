@@ -10,7 +10,7 @@
     };
 in {
     programs.npm.enable = true;
-    
+
     networking.firewall.allowedUDPPorts = [14550];
     # CycloneDDS/RTPS discovery+data for ROS_DOMAIN_ID=2 (voxel's shared default --
     # see ~/voxel/devenv.nix). Port = 7400 + 250*domainId + {0,1,10,11} + 2*participantIdx;
@@ -57,7 +57,7 @@ in {
     #     };
     # };
     programs.qgroundcontrol.enable = true;
-    programs.vscode.enable = true;
+    # programs.vscode.enable = true;
     environment.systemPackages =
         (with punstable; [
             # keep-sorted start sticky_comments=no

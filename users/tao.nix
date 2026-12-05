@@ -18,10 +18,10 @@ in {
         (
             with punstable; [
                 # keep-sorted start sticky_comments=no
+                # grayjay
                 bottles
                 discord
                 forgejo-cli
-                # grayjay
                 inputs.zen-browser.packages."${system}".default
                 nufmt
                 nushell
@@ -55,6 +55,7 @@ in {
                 # thunderbird
                 # wkhtmltopdf
                 # zoom-us
+                # zotero
                 android-tools
                 appimage-run
                 aspell
@@ -96,7 +97,6 @@ in {
                 vial
                 wl-clipboard-rs
                 zathura
-                zotero
                 zoxide
                 # keep-sorted end
             ]
