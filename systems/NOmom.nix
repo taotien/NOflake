@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+    epsonscan2 = (pkgs.epsonscan2.override {withNonFreePlugins = true;}).overrideAttrs (old: {
+        # The GUI aborts building the device name when the scanner reports no
+        # USB serial number (e.g. Perfection V550).
+        patches = (old.patches or []) ++ [../extras/epsonscan2-null-serial.patch];
+    });
+in {
     environment.systemPackages = with pkgs; [
         # prescurve
         # libsForQt5.skanpage
@@ -39,10 +45,16 @@
     #   Restart = "on-failure";
     #   wantedBy = [ "default.target" ];
     # };
-    # hardware.sane = {
-    #   enable = true;
-    #   extraBackends = [ pkgs.epkowa ];
-    # };
+    hardware.sane = {
+        enable = true;
+        extraBackends = [epsonscan2];
+    };
+    # epsonscan2's non-free USB helper (es2intif) hardcodes these /usr paths to
+    # load per-model plugins (e.g. the Perfection V550) and firmware.
+    systemd.tmpfiles.rules = [
+        "L+ /usr/lib/x86_64-linux-gnu/epsonscan2 - - - - ${epsonscan2}/lib/x86_64-linux-gnu/epsonscan2"
+        "L+ /usr/share/epsonscan2 - - - - ${epsonscan2}/share/epsonscan2"
+    ];
 
     services.udev.extraRules = ''
         # Ethernet expansion card

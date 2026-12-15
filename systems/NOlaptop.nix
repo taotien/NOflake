@@ -89,6 +89,13 @@ in {
         "amdgpu"
     ];
 
+    hardware.sane = {
+        enable = true;
+        extraBackends = [
+            (pkgs.epsonscan2.override {withNonFreePlugins = true;})
+        ];
+    };
+
     boot.kernelPackages = pkgs.linuxPackages_7_3;
     boot.kernelParams = [
         "amdgpu.gpu_recovery=1"

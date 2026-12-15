@@ -1,0 +1,26 @@
+diff -ru a/src/Standalone/deviceselectorcombobox.cpp b/src/Standalone/deviceselectorcombobox.cpp
+--- a/src/Standalone/deviceselectorcombobox.cpp	2026-12-14 22:10:33.729678887 -0800
++++ b/src/Standalone/deviceselectorcombobox.cpp	2026-12-14 22:10:33.746678868 -0800
+@@ -108,7 +108,8 @@
+             }
+         }
+         if(find && strtok(temp_displayName, ":")){
+-            std::string serialNumber = strtok(NULL, ":");
++            const char* serialToken = strtok(NULL, ":");
++            std::string serialNumber = serialToken ? serialToken : "";
+             connection_display = connection_display + ":" + serialNumber;
+         }
+     }
+diff -ru a/src/Standalone/initdeviceselectcombobox.cpp b/src/Standalone/initdeviceselectcombobox.cpp
+--- a/src/Standalone/initdeviceselectcombobox.cpp	2026-12-14 22:10:33.705678913 -0800
++++ b/src/Standalone/initdeviceselectcombobox.cpp	2026-12-14 22:10:33.723678893 -0800
+@@ -98,7 +98,8 @@
+         }
+     }
+         if(find && strtok(temp_displayName, ":")){
+-            std::string serialNumber = strtok(NULL, ":");
++            const char* serialToken = strtok(NULL, ":");
++            std::string serialNumber = serialToken ? serialToken : "";
+             connection_display = connection_display + ":" + serialNumber;
+         }
+     }
