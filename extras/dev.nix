@@ -39,7 +39,7 @@ in {
         enable = true;
         listenAddress = "0.0.0.0";
         port = 5000;
-        storagePath = "/var/lob/docker-registry";
+        storagePath = "/var/lib/docker-registry";
         enableDelete = true;
         enableGarbageCollect = true;
         garbageCollectDates = "daily";
@@ -63,6 +63,7 @@ in {
             # keep-sorted start sticky_comments=no
             claude-code
             devenv
+            opencode
             rerun
             # keep-sorted end
         ])
